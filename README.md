@@ -33,7 +33,7 @@ Home Assistant integration for Pentair Home devices.
 3. Select **Install**
 4. Restart Home Assistant if prompted
 
-> ℹ️ Requires Home Assistant 2026.1 or later. On versions before 2026.11, the badge opens HACS instead. If HACS doesn't offer to add it, add `natekspencer/ha-pentair` as a custom repository in [HACS](https://hacs.xyz/).
+> ℹ️ Requires Home Assistant 2026.1 or later. On versions before 2026.11, set up [HACS](https://hacs.xyz/docs/use/) first. The badge then opens HACS instead: add `natekspencer/ha-pentair` as a custom repository in HACS if it isn't offered, then search for `Pentair Home`, select **Download**, and restart Home Assistant.
 
 ### Manual
 
