@@ -1,7 +1,7 @@
 <!-- BEGIN AUTO-GENERATED HEADER -->
 
 [![Release](https://img.shields.io/github/v/release/natekspencer/ha-pentair?style=for-the-badge)](https://github.com/natekspencer/ha-pentair/releases)
-[![HACS Badge](https://img.shields.io/badge/HACS-custom-41BDF5.svg?style=for-the-badge)](https://github.com/hacs/integration)
+[![Marketplace Badge](https://img.shields.io/badge/Marketplace-custom-41BDF5.svg?style=for-the-badge)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=natekspencer&repository=ha-pentair&category=integration)
 [![Buy Me A Coffee/Beer](https://img.shields.io/badge/Buy_Me_A_☕/🍺-F16061?style=for-the-badge&logo=ko-fi&logoColor=white&labelColor=grey)](https://ko-fi.com/natekspencer)
 [![Sponsor on GitHub](https://img.shields.io/badge/Sponsor_💜-6f42c1?style=for-the-badge&logo=github&logoColor=white&labelColor=grey)](https://github.com/sponsors/natekspencer)
 
@@ -20,20 +20,20 @@ Home Assistant integration for Pentair Home devices.
 
 <!-- BEGIN AUTO-GENERATED INSTALLATION -->
 
+<!-- ha-marketplace:exclude-start -->
+
 ## ⬇️ Installation
 
-### HACS (Recommended)
+### Marketplace (Recommended)
 
-[![Open your Home Assistant instance and open a repository inside the Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=natekspencer&repository=ha-pentair&category=integration)
+[![Open your Home Assistant instance and open a repository in the Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=natekspencer&repository=ha-pentair&category=integration)
 
-1. Use the **My Home Assistant** badge above, or from within Home Assistant, click on **HACS**
-2. Click the vertical ellipsis (⋮) → **Custom repositories**
-3. Enter `natekspencer/ha-pentair` in the _Repository_ field and select `Integration` in the _Type_ dropdown
-4. Click **ADD**
-5. Close the _Custom repositories_ window
-6. Search for `Pentair Home` and click on the appropriate repository
-7. Click **DOWNLOAD**
-8. Restart Home Assistant
+1. Use the **My Home Assistant** badge above and confirm adding `natekspencer/ha-pentair` as a custom repository
+2. Search for `Pentair Home` in **Settings** > **Marketplace** and select it
+3. Select **Install**
+4. Restart Home Assistant if prompted
+
+> ℹ️ On Home Assistant versions before 2026.11, add this repository as a custom repository in [HACS](https://hacs.xyz/) and download it from there. The badge above only works on 2026.11 or later.
 
 ### Manual
 
@@ -43,7 +43,9 @@ If you prefer manual installation:
 2. Copy the `custom_components/pentair_cloud` folder to your Home Assistant `custom_components` directory
 3. Restart Home Assistant
 
-> ⚠️ Manual installation will not provide automatic update notifications. HACS installation is recommended unless you have a specific need.
+> ⚠️ Manual installation will not provide automatic update notifications. Marketplace installation is recommended unless you have a specific need.
+
+<!-- ha-marketplace:exclude-end -->
 
 ## ➕ Setup
 

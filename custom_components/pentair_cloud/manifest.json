@@ -2,6 +2,7 @@
   "domain": "pentair_cloud",
   "name": "Pentair Home",
   "after_dependencies": ["recorder"],
+  "categories": ["water"],
   "codeowners": ["@natekspencer"],
   "config_flow": true,
   "documentation": "https://github.com/natekspencer/ha-pentair",
