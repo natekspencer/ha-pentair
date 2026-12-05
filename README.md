@@ -1,7 +1,7 @@
 <!-- BEGIN AUTO-GENERATED HEADER -->
 
 [![Release](https://img.shields.io/github/v/release/natekspencer/ha-pentair?style=for-the-badge)](https://github.com/natekspencer/ha-pentair/releases)
-[![Marketplace Badge](https://img.shields.io/badge/Marketplace-custom-41BDF5.svg?style=for-the-badge)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=natekspencer&repository=ha-pentair&category=integration)
+[![Marketplace Badge](https://img.shields.io/badge/Marketplace-custom-41BDF5.svg?style=for-the-badge)](https://my.home-assistant.io/redirect/hacs_repository/?owner=natekspencer&repository=ha-pentair&category=integration)
 [![Buy Me A Coffee/Beer](https://img.shields.io/badge/Buy_Me_A_☕/🍺-F16061?style=for-the-badge&logo=ko-fi&logoColor=white&labelColor=grey)](https://ko-fi.com/natekspencer)
 [![Sponsor on GitHub](https://img.shields.io/badge/Sponsor_💜-6f42c1?style=for-the-badge&logo=github&logoColor=white&labelColor=grey)](https://github.com/sponsors/natekspencer)
 
@@ -26,14 +26,14 @@ Home Assistant integration for Pentair Home devices.
 
 ### Marketplace (Recommended)
 
-[![Open your Home Assistant instance and open a repository in the Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=natekspencer&repository=ha-pentair&category=integration)
+[![Open your Home Assistant instance and open a repository in the Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=natekspencer&repository=ha-pentair&category=integration)
 
 1. Use the **My Home Assistant** badge above and confirm adding `natekspencer/ha-pentair` as a custom repository
 2. Search for `Pentair Home` in **Settings** > **Marketplace** and select it
 3. Select **Install**
 4. Restart Home Assistant if prompted
 
-> ℹ️ On Home Assistant versions before 2026.11, add this repository as a custom repository in [HACS](https://hacs.xyz/) and download it from there. The badge above only works on 2026.11 or later.
+> ℹ️ Requires Home Assistant 2026.1 or later. On versions before 2026.11, set up [HACS](https://hacs.xyz/docs/use/) first. The badge then opens HACS instead: add `natekspencer/ha-pentair` as a custom repository in HACS if it isn't offered, then search for `Pentair Home`, select **Download**, and restart Home Assistant.
 
 ### Manual
 
