@@ -26,5 +26,8 @@ TO_REDACT: Final = {
     # IntelliFlo pump network details
     "s6",  # Wifi mac address
     "s23",  # SSID
+    # IntelliVibe controller location
+    "rsv11",  # Latitude
+    "rsv12",  # Longitude
     *SECRET_FIELDS,
 }
