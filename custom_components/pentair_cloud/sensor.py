@@ -27,6 +27,7 @@ from homeassistant.const import (
 )
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers import entity_registry as er
+from homeassistant.helpers.dispatcher import async_dispatcher_connect
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 
 from . import PentairConfigEntry
@@ -40,6 +41,14 @@ from .clw1 import (
 from .const import DOMAIN, SECRET_FIELDS
 from .entity import PentairEntity
 from .helpers import convert_timestamp, get_field_value
+from .pump_run_control import (
+    held_since,
+    hold_interrupted,
+    hold_kind,
+    hold_until,
+    pending_stop,
+    run_state_signal,
+)
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -221,10 +230,86 @@ async def async_setup_entry(
                     )
                 )
 
-    if not entities:
+    pump_holds = [
+        PentairPumpHoldSensorEntity(
+            coordinator=device_coordinator,
+            config_entry=config_entry,
+            description=SensorEntityDescription(
+                key="pump_held_until",
+                translation_key="pump_held_until",
+                device_class=SensorDeviceClass.TIMESTAMP,
+            ),
+            device_id=data["deviceId"],
+        )
+        for device_coordinator in coordinator.device_coordinators
+        if isinstance(data := device_coordinator.get_device_data(), dict)
+        and data.get("deviceType") == "PIF0"
+        and isinstance(data.get("deviceId"), str)
+        and isinstance(data.get("fields"), dict)
+        and all(key in data["fields"] for key in ("ifs1", "ifs2", "ifs4"))
+    ]
+
+    if not entities and not pump_holds:
         return
 
-    async_add_entities(entities)
+    async_add_entities([*entities, *pump_holds])
+
+
+class PentairPumpHoldSensorEntity(PentairEntity, SensorEntity):
+    """When Home Assistant enables the IntelliConnect pump it holds off.
+
+    Unknown while no hold is set. Its ``held_since`` attribute says when the
+    hold began, for an alert on a long one.
+    """
+
+    async def async_added_to_hass(self) -> None:
+        """Write the state again whenever the remembered hold changes.
+
+        A command changes the hold after its last refresh, and a poll sees a
+        disable in the app after this entity has written: without this, the
+        sensor would show the old hold until the next poll.
+        """
+        await super().async_added_to_hass()
+        self.async_on_remove(
+            async_dispatcher_connect(
+                self.hass,
+                run_state_signal(self._device_id),
+                self.async_write_ha_state,
+            )
+        )
+
+    @property
+    def native_value(self) -> datetime | None:
+        """Return when the held pump is enabled again."""
+        if (until := hold_until(self.hass, self._device_id)) is None:
+            return None
+        return convert_timestamp(until)
+
+    @property
+    def extra_state_attributes(self) -> dict[str, Any]:
+        """Return when the hold began, and what it is for."""
+        since = held_since(self.hass, self._device_id)
+        waiting = pending_stop(self.hass, self._device_id)
+        return {
+            "held_since": None
+            if since is None
+            else convert_timestamp(since).isoformat(),
+            # pump_off: turned off in Home Assistant or the app; schedule: a
+            # stop during a scheduled run, held until the windows close
+            "hold": hold_kind(self.hass, self._device_id),
+            # True: the hold followed a stop Home Assistant may have cut off
+            # by stopping or restarting; held as turned off all the same
+            "interrupted": hold_interrupted(self.hass, self._device_id),
+            # A stop asked for with the heater on, waiting for its cool-down:
+            # when it was asked for, and the earliest it is sent. Both None
+            # when none waits; the earliest also until the wait has a start.
+            "pending_stop_asked": None
+            if waiting is None
+            else convert_timestamp(waiting[0]).isoformat(),
+            "pending_stop_earliest": None
+            if waiting is None or waiting[1] is None
+            else convert_timestamp(waiting[1]).isoformat(),
+        }
 
 
 def _intellivibe_sensors() -> tuple[PentairSensorEntityDescription, ...]:
